@@ -1,0 +1,19 @@
+name = "jashn-blog-reverse-proxy"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+workers_dev = false
+account_id = "5fc0c7b98000e419ceedb61a7b1d7c06"
+
+routes = [
+  { pattern = "www.jashnindiancuisine.com/blog*", zone_name = "jashnindiancuisine.com" },
+  { pattern = "jashnindiancuisine.com/blog*", zone_name = "jashnindiancuisine.com" }
+]
+
+[vars]
+UPSTREAM_ORIGIN = "https://blog.jashnindiancuisine.com"
+UPSTREAM_BLOG_BASE_PATH = "/blog"
+UPSTREAM_HOME_PATH = "/"
+PUBLIC_BLOG_PREFIX = "/blog"
+FORCE_PUBLIC_HOST = "www.jashnindiancuisine.com"
+PROXY_BYPASS_HEADER = "x-jashn-proxy"
+PROXY_BYPASS_VALUE = "1"
